@@ -43,6 +43,24 @@ public class Task {
     this.createdAt = createdAt;
   }
 
+  /**
+   * Creates an independent copy of an existing task so mutations stay isolated until saved.
+   *
+   * @param other the task to copy.
+   */
+  public Task(Task other) {
+    if (other == null) {
+      throw new IllegalArgumentException("Task details are incomplete.");
+    }
+    this.id = other.id;
+    this.listId = other.listId;
+    this.title = other.title;
+    this.priority = other.priority;
+    this.dueDate = other.dueDate;
+    this.status = other.status;
+    this.createdAt = other.createdAt;
+  }
+
   public long getId() {
     return id;
   }

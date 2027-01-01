@@ -18,7 +18,7 @@ public final class TaskTitle {
    * @throws IllegalArgumentException if the trimmed length is outside 1 to 80 characters.
    */
   public TaskTitle(String raw) {
-    String trimmed = raw == null ? "" : raw.trim();
+    String trimmed = raw == null ? "" : raw.strip();
     if (trimmed.length() < MIN_LENGTH || trimmed.length() > MAX_LENGTH) {
       throw new IllegalArgumentException("Task title must be between 1 and 80 characters.");
     }

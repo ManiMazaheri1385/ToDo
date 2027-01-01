@@ -15,10 +15,10 @@ public final class Username {
    * @throws IllegalArgumentException if the username is null or blank after trimming.
    */
   public Username(String raw) {
-    if (raw == null || raw.trim().isEmpty()) {
+    if (raw == null || raw.strip().isEmpty()) {
       throw new IllegalArgumentException("Username is required.");
     }
-    this.value = raw.trim();
+    this.value = raw.strip();
   }
 
   /**

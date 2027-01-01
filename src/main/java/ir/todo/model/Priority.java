@@ -34,7 +34,7 @@ public enum Priority {
     if (raw == null) {
       throw new IllegalArgumentException("Invalid priority. Allowed values: Low, Medium, High");
     }
-    String normalized = raw.trim().toUpperCase();
+    String normalized = raw.strip().toUpperCase();
     return switch (normalized) {
       case "LOW", "1" -> LOW;
       case "MEDIUM", "2" -> MEDIUM;
