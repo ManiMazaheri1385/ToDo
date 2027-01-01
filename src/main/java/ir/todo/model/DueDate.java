@@ -34,12 +34,12 @@ public final class DueDate implements Comparable<DueDate> {
    * @throws IllegalArgumentException if the date is malformed or strictly before today.
    */
   public static DueDate parseOptionalFutureOrToday(String raw, LocalDate today) {
-    if (raw == null || raw.trim().isEmpty()) {
+    if (raw == null || raw.strip().isEmpty()) {
       return null;
     }
     LocalDate parsed;
     try {
-      parsed = LocalDate.parse(raw.trim());
+      parsed = LocalDate.parse(raw.strip());
     } catch (DateTimeParseException ex) {
       throw new IllegalArgumentException(
           "Invalid due date format. Expected Gregorian format: YYYY-MM-DD");

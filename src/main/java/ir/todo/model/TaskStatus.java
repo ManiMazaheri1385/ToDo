@@ -33,7 +33,7 @@ public enum TaskStatus {
     if (raw == null) {
       throw new IllegalArgumentException("Invalid status. Allowed values: Pending, Completed");
     }
-    String normalized = raw.trim().toUpperCase();
+    String normalized = raw.strip().toUpperCase();
     return switch (normalized) {
       case "PENDING", "TODO", "1" -> PENDING;
       case "COMPLETED", "DONE", "2" -> COMPLETED;
