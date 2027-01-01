@@ -1,25 +1,20 @@
 package ir.todo;
 
-import ir.todo.cli.TodoCli;
-import ir.todo.service.TodoService;
-import java.util.Scanner;
+import ir.todo.bootstrap.ApplicationContext;
 
 /**
- * Entry point for the initial version of the Personal To-Do Manager CLI application.
+ * Entry point for the refactored layered Personal To-Do Manager CLI application.
  */
 public final class Main {
   private Main() {
   }
 
   /**
-   * Bootstraps and launches the CLI application.
+   * Wires the application via {@link ApplicationContext} and launches the CLI.
    *
    * @param args command-line arguments (unused).
    */
   public static void main(String[] args) {
-    TodoService service = new TodoService();
-    Scanner scanner = new Scanner(System.in);
-    TodoCli cli = new TodoCli(service, scanner);
-    cli.start();
+    ApplicationContext.createDefault().getCliApp().start();
   }
 }
